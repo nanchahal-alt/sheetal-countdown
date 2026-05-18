@@ -85,19 +85,42 @@
   <!-- film reel -->
   <div class="reel" id="reel">
     <div class="reel-track" id="reelTrack">
-      <div class="reel-item"><img class="reel-img" src="images/photo1.jpeg" alt="" /><div class="reel-ph">01</div></div>
-      <div class="reel-item"><img class="reel-img" src="images/photo2.jpeg" alt="" /><div class="reel-ph">02</div></div>
-      <div class="reel-item"><img class="reel-img" src="images/photo3.jpeg" alt="" /><div class="reel-ph">03</div></div>
-      <div class="reel-item"><img class="reel-img" src="images/photo4.jpeg" alt="" /><div class="reel-ph">04</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo1.jpg" alt="" /><div class="reel-ph">01</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo2.jpg" alt="" /><div class="reel-ph">02</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo3.jpg" alt="" /><div class="reel-ph">03</div></div>
       <div class="reel-item">
         <video class="reel-img" autoplay muted loop playsinline>
-          <source src="images/IMG_2092.mov" type="video/mp4" />
-          <source src="images/IMG_2092.mov" type="video/quicktime" />
+          <source src="images/video1.mp4" type="video/mp4" />
         </video>
-        <div class="reel-ph">05</div>
+        <div class="reel-ph">04</div>
       </div>
-      <div class="reel-item"><img class="reel-img" src="images/photo5.jpeg" alt="" /><div class="reel-ph">06</div></div>
-      <div class="reel-item"><img class="reel-img" src="images/photo6.jpeg" alt="" /><div class="reel-ph">07</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo4.jpg" alt="" /><div class="reel-ph">05</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo5.jpg" alt="" /><div class="reel-ph">06</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo6.jpg" alt="" /><div class="reel-ph">07</div></div>
+      <div class="reel-item">
+        <video class="reel-img" autoplay muted loop playsinline>
+          <source src="images/video2.mp4" type="video/mp4" />
+        </video>
+        <div class="reel-ph">08</div>
+      </div>
+      <div class="reel-item"><img class="reel-img" src="images/photo7.jpg" alt="" /><div class="reel-ph">09</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo8.jpg" alt="" /><div class="reel-ph">10</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo9.jpg" alt="" /><div class="reel-ph">11</div></div>
+      <div class="reel-item">
+        <video class="reel-img" autoplay muted loop playsinline>
+          <source src="images/video3.mp4" type="video/mp4" />
+        </video>
+        <div class="reel-ph">12</div>
+      </div>
+      <div class="reel-item"><img class="reel-img" src="images/photo11.jpg" alt="" /><div class="reel-ph">13</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo12.jpg" alt="" /><div class="reel-ph">14</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo3%201.jpg" alt="" /><div class="reel-ph">15</div></div>
+      <div class="reel-item">
+        <video class="reel-img" autoplay muted loop playsinline>
+          <source src="images/video4.mp4" type="video/mp4" />
+        </video>
+        <div class="reel-ph">16</div>
+      </div>
     </div>
   </div>
 
@@ -128,12 +151,22 @@
           <input class="form-input" id="flightNo" type="text" placeholder="e.g. ai 101" />
         </div>
         <div class="form-row">
-          <label class="form-label" for="arrivalDateOnly">landing date <span class="form-hint">(india)</span></label>
-          <input class="form-input" id="arrivalDateOnly" type="date" value="2026-06-18" />
+          <label class="form-label">landing date <span class="form-hint">(india · dd / mm / yyyy)</span></label>
+          <div class="seg-field">
+            <input class="seg-input seg-input--sm" id="segDay"   type="number" inputmode="numeric" min="1"    max="31"   placeholder="DD" />
+            <span class="seg-sep">/</span>
+            <input class="seg-input seg-input--sm" id="segMonth" type="number" inputmode="numeric" min="1"    max="12"   placeholder="MM" />
+            <span class="seg-sep">/</span>
+            <input class="seg-input seg-input--lg" id="segYear"  type="number" inputmode="numeric" min="2024" max="2030" placeholder="YYYY" />
+          </div>
         </div>
         <div class="form-row">
-          <label class="form-label" for="arrivalTimeOnly">landing time <span class="form-hint">(ist)</span></label>
-          <input class="form-input" id="arrivalTimeOnly" type="time" value="00:00" />
+          <label class="form-label">landing time <span class="form-hint">(ist · 24hr)</span></label>
+          <div class="seg-field">
+            <input class="seg-input seg-input--sm" id="segHH" type="number" inputmode="numeric" min="0" max="23" placeholder="HH" />
+            <span class="seg-sep">:</span>
+            <input class="seg-input seg-input--sm" id="segMM" type="number" inputmode="numeric" min="0" max="59" placeholder="MM" />
+          </div>
         </div>
         <button class="modal-save" id="modalSave">yes, update it!</button>
         <button class="modal-reset" id="modalReset">reset to default</button>

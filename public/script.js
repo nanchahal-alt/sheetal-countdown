@@ -277,7 +277,6 @@ function initMusic() {
   };
 }
 
-/* ── Flight details modal ─────────────────── */
 function initModal() {
   const overlay    = document.getElementById('modalOverlay');
   const btnFlight  = document.getElementById('btnFlight');
@@ -285,11 +284,23 @@ function initModal() {
   const btnSave    = document.getElementById('modalSave');
   const btnReset   = document.getElementById('modalReset');
   const inputNo    = document.getElementById('flightNo');
-  const inputDate  = document.getElementById('arrivalDateOnly');
-  const inputTime  = document.getElementById('arrivalTimeOnly');
+  const segDay     = document.getElementById('segDay');
+  const segMonth   = document.getElementById('segMonth');
+  const segYear    = document.getElementById('segYear');
+  const segHH      = document.getElementById('segHH');
+  const segMM      = document.getElementById('segMM');
   const savedMsg   = document.getElementById('modalSaved');
   const btnLabel   = document.getElementById('btnFlightLabel');
   if (!overlay) return;
+
+  // Auto-advance between segments
+  const advance = (el, maxLen, next) => el && el.addEventListener('input', () => {
+    if (String(el.value).length >= maxLen && next) next.focus();
+  });
+  advance(segDay,   2, segMonth);
+  advance(segMonth, 2, segYear);
+  advance(segYear,  4, segHH);
+  advance(segHH,    2, segMM);
 
   // Restore saved
   const raw = localStorage.getItem(LS_KEY);
@@ -307,8 +318,10 @@ function initModal() {
         const mm = d.toLocaleString('en-CA', { timeZone:'Asia/Kolkata', month:'2-digit' });
         const dd = d.toLocaleString('en-CA', { timeZone:'Asia/Kolkata', day:'2-digit' });
         const hm = d.toLocaleTimeString('en-GB', { timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit', hour12:false });
-        if (inputDate) inputDate.value = `${yy}-${mm}-${dd}`;
-        if (inputTime) inputTime.value = hm;
+        if (segDay)   segDay.value   = parseInt(dd);
+        if (segMonth) segMonth.value = parseInt(mm);
+        if (segYear)  segYear.value  = yy;
+        if (segHH && segMM) { const [h, m] = hm.split(':'); segHH.value = parseInt(h); segMM.value = parseInt(m); }
       }
     } catch {}
   }
@@ -322,10 +335,13 @@ function initModal() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
   btnSave.addEventListener('click', () => {
-    const dateVal = inputDate ? inputDate.value : '';
-    const timeVal = inputTime ? inputTime.value : '00:00';
-    if (!dateVal) return;
-    const iso = `${dateVal}T${timeVal}:00+05:30`;
+    const day   = String(segDay   ? segDay.value   : '').padStart(2, '0');
+    const month = String(segMonth ? segMonth.value : '').padStart(2, '0');
+    const year  = segYear  ? segYear.value  : '';
+    const hh    = String(segHH ? (segHH.value || 0) : 0).padStart(2, '0');
+    const mm    = String(segMM ? (segMM.value || 0) : 0).padStart(2, '0');
+    if (!day || !month || !year) return;
+    const iso = `${year}-${month}-${day}T${hh}:${mm}:00+05:30`;
     const t   = new Date(iso);
     if (isNaN(t)) return;
     TARGET = t;
@@ -343,10 +359,13 @@ function initModal() {
   btnReset.addEventListener('click', () => {
     localStorage.removeItem(LS_KEY);
     TARGET = new Date(DEFAULT_ISO);
-    if (inputDate) inputDate.value = '2026-06-18';
-    if (inputTime) inputTime.value = '00:00';
-    if (inputNo)   inputNo.value   = '';
-    if (btnLabel)  btnLabel.textContent = 'i need your eta ✈';
+    if (segDay)   segDay.value   = 18;
+    if (segMonth) segMonth.value = 6;
+    if (segYear)  segYear.value  = 2026;
+    if (segHH)    segHH.value    = 0;
+    if (segMM)    segMM.value    = 0;
+    if (inputNo)  inputNo.value  = '';
+    if (btnLabel) btnLabel.textContent = 'i need your eta ✈';
     updateMeta();
     tick();
     initProgress();
