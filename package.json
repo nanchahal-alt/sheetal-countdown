@@ -1,0 +1,16 @@
+{
+  "name": "friend-countdown",
+  "version": "1.0.0",
+  "description": "A countdown to when my best friend arrives in India ✦",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "npx nodemon server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

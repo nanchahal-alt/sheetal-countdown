@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sheetal · countdown</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="cursor" id="cursor">
+    <span class="cursor-label">hurry up, woman!</span>
+  </div>
+
+  <div class="progress-tooltip" id="progressTooltip"></div>
+
+
+  <main class="stage">
+
+    <p class="kicker" id="kicker">intehaa ho gayi, intezaar ki.</p>
+
+    <p class="name" id="name">almost, yaar.</p>
+
+    <!-- unified 4-unit countdown -->
+    <div class="countdown" id="ticker">
+      <div class="c-unit">
+        <span class="c-val" id="cDays">31</span>
+        <span class="c-lbl">days</span>
+      </div>
+      <span class="c-sep">:</span>
+      <div class="c-unit">
+        <span class="c-val" id="cHours">12</span>
+        <span class="c-lbl">hrs</span>
+      </div>
+      <span class="c-sep">:</span>
+      <div class="c-unit">
+        <span class="c-val" id="cMins">45</span>
+        <span class="c-lbl">min</span>
+      </div>
+      <span class="c-sep">:</span>
+      <div class="c-unit">
+        <span class="c-val" id="cSecs">33</span>
+        <span class="c-lbl">sec</span>
+      </div>
+    </div>
+
+    <p class="tagline">yes, we are counting the seconds. no, we are not sorry.</p>
+
+    <p class="meta" id="metaLine">loading…</p>
+
+    <!-- progress -->
+    <div class="progress-wrap">
+      <div class="progress-track" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-bug" id="progressDot">🐞</span>
+        <div class="bug-popup" id="bugPopup">patience is a virtue.</div>
+      </div>
+      <div class="progress-labels">
+        <span>18 may</span>
+        <span>18 jun</span>
+      </div>
+    </div>
+
+    <!-- actions -->
+    <div class="actions">
+      <div class="tz-toggle">
+        <button class="tz-opt" id="tzEDT" data-tz="EDT">EDT</button>
+        <button class="tz-opt" id="tzIST" data-tz="IST">IST</button>
+      </div>
+      <button class="btn-flight" id="btnFlight">
+        <span id="btnFlightLabel">i need your eta ✈</span>
+      </button>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+        <span id="themeIcon"></span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- film reel -->
+  <div class="reel" id="reel">
+    <div class="reel-track" id="reelTrack">
+      <div class="reel-item"><img class="reel-img" src="images/photo1.jpeg" alt="" /><div class="reel-ph">01</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo2.jpeg" alt="" /><div class="reel-ph">02</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo3.jpeg" alt="" /><div class="reel-ph">03</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo4.jpeg" alt="" /><div class="reel-ph">04</div></div>
+      <div class="reel-item">
+        <video class="reel-img" autoplay muted loop playsinline>
+          <source src="images/IMG_2092.mov" type="video/mp4" />
+          <source src="images/IMG_2092.mov" type="video/quicktime" />
+        </video>
+        <div class="reel-ph">05</div>
+      </div>
+      <div class="reel-item"><img class="reel-img" src="images/photo5.jpeg" alt="" /><div class="reel-ph">06</div></div>
+      <div class="reel-item"><img class="reel-img" src="images/photo6.jpeg" alt="" /><div class="reel-ph">07</div></div>
+    </div>
+  </div>
+
+  <!-- music bar -->
+  <div class="music-bar" id="musicBar">
+    <div class="spotify-wrap" id="spotifyWrap">
+      <iframe id="spotifyFrame"
+        width="100%" height="80" frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"></iframe>
+    </div>
+    <button class="music-btn" id="musicBtn" aria-label="Toggle music">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- flight details modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <h2 class="modal-title">ok sheetal, spill.</h2>
+      <p class="modal-sub">drop your flight details so the countdown knows exactly when to start panicking.</p>
+      <div class="modal-form">
+        <div class="form-row">
+          <label class="form-label" for="flightNo">flight number</label>
+          <input class="form-input" id="flightNo" type="text" placeholder="e.g. ai 101" />
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="arrivalDateOnly">landing date <span class="form-hint">(india)</span></label>
+          <input class="form-input" id="arrivalDateOnly" type="date" value="2026-06-18" />
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="arrivalTimeOnly">landing time <span class="form-hint">(ist)</span></label>
+          <input class="form-input" id="arrivalTimeOnly" type="time" value="00:00" />
+        </div>
+        <button class="modal-save" id="modalSave">yes, update it!</button>
+        <button class="modal-reset" id="modalReset">reset to default</button>
+      </div>
+      <div class="modal-saved" id="modalSaved">✓ timer updated, yay!</div>
+    </div>
+  </div>
+
+  <footer class="footer">made with ♥ in under an hour to cure boredom · © 2026 gunju baby</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
